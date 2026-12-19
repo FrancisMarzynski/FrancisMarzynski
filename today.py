@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 # ---------------------------------------------------------------------------
 
 TITLE = ("francis", "marzynski")          # rendered as francis@marzynski
-TAGLINE = "context before agents"         # sits under the title; "" to drop it
+TAGLINE = "building agents that own outcomes"         # sits under the title; "" to drop it
 
 # Uptime counts from here. Set it to your birth date and the card reports your
 # actual age, in years and months - deliberately not days, because a day count
@@ -32,25 +32,25 @@ STATIC = [
     ("section", "System"),
     ("field", "OS", "macOS (Darwin 25.5), Ubuntu on servers"),
     ("field", "Uptime", None),            # None = filled in from account age
-    ("field", "Editor", "Claude Code, VS Code"),
+    ("field", "Editor", "Claude Code, Codex, VS Code"),
 
     ("section", "Languages"),
-    ("field", "Programming", None),       # None = measured from your repos
+    ("field", "Repository languages", None),       # None = measured from your repos
     ("field", "Markup and data", "Markdown, JSON, YAML, SQL"),
     ("field", "Spoken", "Polish, English, some Spanish"),
 
     ("section", "Focus"),
-    ("field", "Building", "ShowUp, a cold-email service (in development)"),
-    ("field", "Also building", "operating-memory"),
-    ("field", "Field", "AI engineering"),
-    ("field", "Stack", "Python, SQLite, agent pipelines"),
-    ("field", "Interests", "memory systems for LLM agents"),
-    ("field", "Approach", "AI-pilled, agent-first"),
+    ("field", "Building", "ShowUp - agentic customer acquisition"),
+    ("field", "Also building", "Autonomous agent systems"),
+    ("field", "Field", "Agentic systems"),
+    ("field", "Stack", "Python, TypeScript, PostgreSQL"),
+    ("field", "Interests", "Agent autonomy, context and evaluation"),
     ("field", "Based in", "Warsaw, Poland"),
 
     ("section", "Contact"),
     ("field", "Email", "francis.marzynski@ail-agency.com"),
     ("field", "GitHub", "github.com/FrancisMarzynski"),
+    ("field", "Website", "meetshowup.com"),
 ]
 
 # Lines of code is the least trustworthy number on the card: a repo with a
@@ -375,7 +375,7 @@ def build_panel(stats):
             _, label, value = entry
             if label == "Uptime":
                 value = elapsed_since(BIRTH_DATE, include_days=False) if BIRTH_DATE else stats["age"]
-            elif label == "Programming":
+            elif label == "Repository languages":
                 value = ", ".join(stats["languages"][:6]) or "Python"
             lines.append(field(label, value))
     lines.append([])
